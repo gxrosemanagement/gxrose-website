@@ -1,158 +1,43 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#080808">
-<title>GXROSE | Owner Dashboard</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>GXROSE Owner Dashboard</title>
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#151515;--line:#333;--muted:#aaa;--white:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font:16px Arial,sans-serif}
-main{width:min(850px,100%);margin:auto;padding:24px 16px 60px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
-.brand{font-size:13px;font-weight:900;letter-spacing:3px;color:#bbb}
-h1{font-size:27px;letter-spacing:-1px;margin:5px 0 0}
-h2{font-size:19px;margin:0 0 12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
-label{display:block;font-size:13px;font-weight:700;letter-spacing:.5px;margin:17px 0 7px}
-input,textarea{width:100%;padding:13px;background:#090909;color:white;border:1px solid #555;border-radius:7px;font:inherit}
-textarea{min-height:105px;resize:vertical;line-height:1.5}
-textarea.long{min-height:150px}
-button{background:white;color:#080808;border:0;border-radius:7px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;margin:14px 8px 0 0}
-button.secondary{background:transparent;color:white;border:1px solid #777}
-.hint,.status{color:var(--muted);font-size:13px;line-height:1.55}
-.status{padding:12px;background:#202020;border-radius:7px;margin-top:12px;white-space:pre-wrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-[hidden]{display:none!important}
-a{color:white}
-@media(max-width:600px){.grid{grid-template-columns:1fr}main{padding:18px 12px 40px}h1{font-size:23px}}
-</style>
-</head>
-<body>
-<main>
-<header>
-  <div><div class="brand">GXROSE</div><h1>OWNER DASHBOARD</h1></div>
-  <a href="../">View website ↗</a>
-</header>
-
-<section id="login" class="panel">
-  <h2>Owner login</h2>
-  <p class="hint">Sign in with the owner email and password you created in Supabase.</p>
-  <label for="email">Email</label><input id="email" type="email" autocomplete="username">
-  <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
-  <button id="signIn">Sign in</button>
-  <div id="loginStatus" class="status" role="status">Connecting to your secure admin account…</div>
-</section>
-
-<section id="editor" hidden>
-  <div class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <h2>Artist details</h2><button id="signOut" class="secondary">Sign out</button>
-    </div>
-    <label for="artist_name">Artist name</label><input id="artist_name" placeholder="GXROSE">
-    <label for="tagline">Tagline</label><input id="tagline" placeholder="Your artist tagline">
-    <label for="about">About GXROSE</label><textarea id="about" class="long" placeholder="Write your artist bio here…"></textarea>
-  </div>
-
-  <div class="panel">
-    <h2>Music</h2>
-    <p class="hint">Add one item per line. For now, enter song names or music links.</p>
-    <textarea id="music" placeholder="Song name or music link — one per line"></textarea>
-  </div>
-  <div class="panel">
-    <h2>Merch</h2>
-    <p class="hint">Add one item or product link per line.</p>
-    <textarea id="merch" placeholder="Merch item or product link — one per line"></textarea>
-  </div>
-  <div class="panel">
-    <h2>Photos</h2>
-    <p class="hint">Add one image URL per line. You can upload photos to an image host and paste their links here.</p>
-    <textarea id="photos" placeholder="Image URL — one per line"></textarea>
-  </div>
-  <div class="panel">
-    <h2>Tour dates</h2>
-    <p class="hint">Add one show per line, for example: 2027-05-20 | Tulsa, OK | Venue name</p>
-    <textarea id="tour_dates" placeholder="Date | City | Venue — one show per line"></textarea>
-  </div>
-  <div class="panel">
-    <button id="save">Save website changes</button>
-    <div id="saveStatus" class="status" role="status">Your saved content will appear here.</div>
-  </div>
-</section>
-
-<p class="hint">Only use your Supabase publishable key in the website. Never add a secret or service-role key.</p>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js"></script>
-<script>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#090909;color:#fff;font:16px Arial}main{max-width:900px;margin:auto;padding:20px 14px 60px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #444;padding-bottom:16px}h1{font-size:25px}h2{font-size:19px}.panel{background:#151515;border:1px solid #383838;border-radius:12px;padding:18px;margin:14px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:bold;margin:14px 0 6px}input,textarea{width:100%;padding:12px;background:#080808;color:white;border:1px solid #555;border-radius:7px;font:inherit}textarea{min-height:80px}button{padding:13px 18px;margin:12px 8px 0 0;border:0;border-radius:7px;font-weight:bold}button.secondary{background:transparent;color:white;border:1px solid #777}.hint,.status{font-size:13px;color:#aaa;line-height:1.5}.status{background:#222;padding:12px;border-radius:7px;white-space:pre-wrap}[hidden]{display:none!important}a{color:white}@media(max-width:600px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style></head><body><main>
+<header><div><div>GXROSE</div><h1>OWNER DASHBOARD</h1></div><a href="../" target="_blank">View website ↗</a></header>
+<section id="login" class="panel"><h2>Owner login</h2><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button id="signIn">Sign in</button><div id="loginStatus" class="status">Connect securely…</div></section>
+<section id="editor" hidden><p class="hint">Change any homepage text, button, link, or image URL below. Save when finished. Leave image URLs blank to keep the original artwork.</p><div id="groups"></div><div class="panel"><button id="save">Save all homepage changes</button><button id="signOut" class="secondary">Sign out</button><div id="saveStatus" class="status">Waiting…</div></div></section>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script><script>
 (function(){
- const $=id=>document.getElementById(id);
- const fields=['artist_name','tagline','about','music','merch','photos','tour_dates'];
- const arrayFields=['music','merch','photos','tour_dates'];
- let original={};
- let loadedContent={};
- const cfg=window.GXROSE_SUPABASE;
- if(!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cfg.anonKey.includes('YOUR_')){
-   $('loginStatus').textContent='Setup needed: check admin/config.js for your Supabase Project URL and publishable key.';
-   $('signIn').disabled=true;return;
- }
- const client=window.supabase.createClient(cfg.url,cfg.anonKey);
- function showStatus(id,msg){$(id).textContent=msg}
- function toEditorValue(key,value){
-   if(value===undefined||value===null)return '';
-   if(Array.isArray(value))return value.map(item=>typeof item==='string'?item:JSON.stringify(item)).join('\n');
-   if(typeof value==='object')return JSON.stringify(value,null,2);
-   return String(value);
- }
- async function loadContent(){
-   showStatus('saveStatus','Loading your saved website content…');
-   const {data,error}=await client.from('site_content').select('content').eq('id',true).single();
-   if(error){showStatus('saveStatus','Could not load content: '+error.message);return;}
-   loadedContent=data.content||{};
-   original=JSON.parse(JSON.stringify(loadedContent));
-   fields.forEach(key=>{$(key).value=toEditorValue(key,loadedContent[key]);});
-   showStatus('saveStatus','Your content is loaded. Edit any section, then tap Save website changes.');
- }
- async function showSession(){
-   const {data:{session}}=await client.auth.getSession();
-   $('login').hidden=!!session;
-   $('editor').hidden=!session;
-   if(session)await loadContent();
- }
- $('signIn').onclick=async()=>{
-   showStatus('loginStatus','Signing in…');
-   const {error}=await client.auth.signInWithPassword({email:$('email').value,password:$('password').value});
-   if(error){showStatus('loginStatus',error.message);return;}
-   showStatus('loginStatus','Signed in.');
-   await showSession();
- };
- $('signOut').onclick=async()=>{await client.auth.signOut();await showSession();};
- function valueForSave(key){
-   const raw=$(key).value.trim();
-   const prior=original[key];
-   if(arrayFields.includes(key)){
-     if(Array.isArray(prior)&&prior.some(item=>item&&typeof item==='object')){
-       return raw?raw.split('\n').map(line=>line.trim()).filter(Boolean).map(line=>JSON.parse(line)):[];
-     }
-     return raw?raw.split('\n').map(line=>line.trim()).filter(Boolean):[];
-   }
-   if(prior&&typeof prior==='object'&&!Array.isArray(prior))return raw?JSON.parse(raw):{};
-   return raw;
- }
- $('save').onclick=async()=>{
-   let next={...loadedContent};
-   try{fields.forEach(key=>{next[key]=valueForSave(key);});}
-   catch(e){showStatus('saveStatus','Please check the '+e.message+' section. One line may need valid JSON.');return;}
-   showStatus('saveStatus','Saving your changes…');
-   const {error}=await client.from('site_content').update({content:next,updated_at:new Date().toISOString()}).eq('id',true);
-   if(error){showStatus('saveStatus','Save failed: '+error.message+' — your Supabase table permissions may need an owner-only update policy.');return;}
-   loadedContent=next;original=JSON.parse(JSON.stringify(next));
-   showStatus('saveStatus','Saved successfully! The content is stored in Supabase. The public homepage still needs to be connected to display these updates.');
- };
- showSession();
+const fields=[
+["Header and hero",[
+["artist_name","Artist name","GXROSE"],["hero_eyebrow","Small line above title","Independent artist · Emo Energy"],["hero_title","Main title (new line splits it)","GX\nROSE"],["hero_sub","Line below title","Music · Merch · Forever"],["hero_image","Hero background image URL",""],["hero_mark","Hero symbol","✳"],["hero_button1","First button text","Listen now →"],["hero_button1_url","First button link","#music"],["hero_button2","Second button text","Shop merch"],["hero_button2_url","Second button link","#merch"]]],
+["Navigation and social links",[
+["nav_home","Home label","Home"],["nav_music","Music label","Music"],["nav_merch","Merch label","Merch"],["nav_tour","Tour label","Tour"],["nav_about","About label","About"],["nav_contact","Contact label","Contact"],["instagram_url","Instagram URL",""],["youtube_url","YouTube URL",""],["tiktok_url","TikTok URL",""]]],
+["Music",[
+["music_heading","Section heading","Latest music"],["music_intro","Section description","New sounds from GXROSE. Add your streaming links below when you're ready."],["music_cover","Cover text","GX\nROSE"],["music_label","Release label","Featured release"],["music_title","Song / release title","Your latest single"],["music_artist_line","Artist line","GXROSE · OUT NOW"],["music_link","Listen link URL",""],["music_note","Note below music","Music player placeholder — replace this with your Spotify, Apple Music, SoundCloud, or YouTube link."]]],
+["Merch",[
+["merch_heading","Section heading","Official merch"],["merch_intro","Section description","Rep the GXROSE name. Black-on-black essentials with a clean monochrome look."],
+["merch1_art","Item 1 artwork text","GXROSE\nHOODIE"],["merch1_image","Item 1 image URL",""],["merch1_title","Item 1 name","Signature hoodie"],["merch1_desc","Item 1 description","Black heavyweight hoodie concept with GXROSE branding."],["merch1_button","Item 1 button text","Coming soon"],["merch1_url","Item 1 button link","#contact"],
+["merch2_art","Item 2 artwork text","GXROSE\nTEE"],["merch2_image","Item 2 image URL",""],["merch2_title","Item 2 name","Logo tee"],["merch2_desc","Item 2 description","Everyday tee featuring the GXROSE wordmark."],["merch2_button","Item 2 button text","Coming soon"],["merch2_url","Item 2 button link","#contact"],
+["merch3_art","Item 3 artwork text","✳\nGXROSE"],["merch3_image","Item 3 image URL",""],["merch3_title","Item 3 name","Rose cap"],["merch3_desc","Item 3 description","A minimal cap with the rose mark and artist logo."],["merch3_button","Item 3 button text","Coming soon"],["merch3_url","Item 3 button link","#contact"]]],
+["Tour",[
+["tour_heading","Section heading","Tour dates"],["tour_intro","Section description","Live shows and appearances will be posted here."],["tour_label","Small label","On the road"],["tour_title","Show title","Dates coming soon"],["tour_details","Date / city / venue","CHECK BACK FOR UPDATES"],["tour_button","Button text","Booking"],["tour_url","Button link","#contact"]]],
+["About",[
+["about_heading","Section heading","About GXROSE"],["about_intro","Section description","The artist. The sound. The movement."],["about","Artist bio","GXROSE is an independent artist building a sound and visual identity of his own. This is the official home for music, releases, merch, and updates. Replace this paragraph with your artist bio whenever you're ready."],["about_quote","Quote","“Music. Vision. No limits.”"],["about_quote_by","Quote attribution","— GXROSE"]]],
+["Contact and footer",[
+["contact_heading","Section heading","Join the movement"],["contact_intro","Section description","Stay connected for new music, merch drops, and show announcements."],["signup_tag","Signup small heading","Stay in the loop"],["signup_title","Signup title","Get GXROSE updates"],["signup_placeholder","Email box placeholder","Your email address"],["signup_button","Signup button text","Sign up →"],["signup_message","Signup message","Demo form only — connect an email service before collecting subscribers."],["business_tag","Business small heading","Business inquiries"],["business_title","Business title","Bookings & collaborations"],["business_note","Business description","Add your booking email and social links here."],["contact_email","Business email","gxrose.management@gmail.com"],["contact_button","Email button text","Email GXROSE"],["footer_left","Footer left (use {year} for year)","© {year} GXROSE. All rights reserved."],["footer_right","Footer right","Music · Merch · Forever"]]]
+];
+const $=id=>document.getElementById(id), all=fields.flatMap(g=>g[1]), cfg=window.GXROSE_SUPABASE;
+if(!cfg||!window.supabase){$("loginStatus").textContent="Check admin/config.js setup.";return;}
+const db=window.supabase.createClient(cfg.url,cfg.anonKey);let saved={};
+function render(){ $("groups").innerHTML=fields.map(g=>'<div class="panel"><h2>'+g[0]+'</h2><div class="fields">'+g[1].map(f=>'<div class="field '+(f[0]==="about"||f[0].endsWith("_intro")||f[0].endsWith("_desc")||f[0].endsWith("_note")||f[0].endsWith("_message")||f[0].endsWith("_art")||f[0]==="hero_title"||f[0].startsWith("footer_")?'full':'')+'"><label for="f_'+f[0]+'">'+f[1]+'</label>'+(f[0]==="about"||f[0].endsWith("_intro")||f[0].endsWith("_desc")||f[0].endsWith("_note")||f[0].endsWith("_message")||f[0].endsWith("_art")||f[0]==="hero_title"||f[0].startsWith("footer_")?'<textarea id="f_'+f[0]+'"></textarea>':'<input id="f_'+f[0]+'" type="text">')+'</div>').join("")+'</div></div>').join("");}
+function defaults(){let o={};all.forEach(f=>o[f[0]]=f[2]);return o;}
+async function load(){ $("saveStatus").textContent="Loading homepage content…";const {data,error}=await db.from("site_content").select("content").eq("id",true).single();if(error){$("saveStatus").textContent="Load error: "+error.message;return;}saved=(data.content||{}).homepage||{};let d=defaults();all.forEach(f=>{$("f_"+f[0]).value=saved[f[0]]!==undefined?saved[f[0]]:d[f[0]];});$("saveStatus").textContent="Loaded. Edit any fields, then save.";}
+async function session(){const {data:{session}}=await db.auth.getSession();$("login").hidden=!!session;$("editor").hidden=!session;if(session)await load();}
+render();
+$("signIn").onclick=async()=>{ $("loginStatus").textContent="Signing in…";const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("loginStatus").textContent=error.message;return;}await session();};
+$("signOut").onclick=async()=>{await db.auth.signOut();await session();};
+$("save").onclick=async()=>{let next={...saved};all.forEach(f=>next[f[0]]=$("f_"+f[0]).value);$("saveStatus").textContent="Saving…";const {data,error}=await db.from("site_content").select("content").eq("id",true).single();if(error){$("saveStatus").textContent="Read error: "+error.message;return;}let content={...(data.content||{}),homepage:next};const result=await db.from("site_content").update({content,updated_at:new Date().toISOString()}).eq("id",true);if(result.error){$("saveStatus").textContent="Save error: "+result.error.message;return;}saved=next;$("saveStatus").textContent="Saved! Refresh the public homepage to see changes.";};
+session();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
