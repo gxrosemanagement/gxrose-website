@@ -1,57 +1,158 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080808">
-<title>GXROSE Admin</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#080808">
+<title>GXROSE | Owner Dashboard</title>
 <style>
-:root{color-scheme:dark;--bg:#080808;--panel:#141414;--line:#333;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px Arial,sans-serif}
-main{width:min(900px,100%);margin:auto;padding:28px 18px 60px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px;gap:12px}
-h1{font-size:28px;letter-spacing:-1px;margin:0}h2{font-size:18px;margin:0 0 16px}
-.panel{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:12px;margin:18px 0}
-label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#bbb;margin:14px 0 7px}
-input,textarea{width:100%;padding:12px;background:#080808;color:white;border:1px solid #555;border-radius:6px;font:inherit}
-textarea{min-height:240px;font-family:ui-monospace,monospace;font-size:13px}
-button{background:#fff;color:#000;border:0;border-radius:6px;padding:12px 18px;font-weight:800;cursor:pointer;margin:12px 8px 0 0}
-button.secondary{background:transparent;color:#fff;border:1px solid #777}
-small,.hint{color:var(--muted);line-height:1.6}.status{padding:12px;background:#202020;border-radius:6px;margin-top:12px;white-space:pre-wrap}
-[hidden]{display:none!important}.brand{font-weight:900;letter-spacing:2px}
+:root{color-scheme:dark;--bg:#090909;--panel:#151515;--line:#333;--muted:#aaa;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:16px Arial,sans-serif}
+main{width:min(850px,100%);margin:auto;padding:24px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+.brand{font-size:13px;font-weight:900;letter-spacing:3px;color:#bbb}
+h1{font-size:27px;letter-spacing:-1px;margin:5px 0 0}
+h2{font-size:19px;margin:0 0 12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+label{display:block;font-size:13px;font-weight:700;letter-spacing:.5px;margin:17px 0 7px}
+input,textarea{width:100%;padding:13px;background:#090909;color:white;border:1px solid #555;border-radius:7px;font:inherit}
+textarea{min-height:105px;resize:vertical;line-height:1.5}
+textarea.long{min-height:150px}
+button{background:white;color:#080808;border:0;border-radius:7px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;margin:14px 8px 0 0}
+button.secondary{background:transparent;color:white;border:1px solid #777}
+.hint,.status{color:var(--muted);font-size:13px;line-height:1.55}
+.status{padding:12px;background:#202020;border-radius:7px;margin-top:12px;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+[hidden]{display:none!important}
+a{color:white}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{padding:18px 12px 40px}h1{font-size:23px}}
 </style>
 </head>
-<body><main>
-<header><div><div class="brand">GXROSE</div><h1>OWNER CONTROL CENTER</h1></div><a href="../" style="color:white">View website ↗</a></header>
+<body>
+<main>
+<header>
+  <div><div class="brand">GXROSE</div><h1>OWNER DASHBOARD</h1></div>
+  <a href="../">View website ↗</a>
+</header>
+
 <section id="login" class="panel">
-<h2>Private owner login</h2>
-<p class="hint">Sign in with the owner account created in Supabase Authentication.</p>
-<label for="email">Email</label><input id="email" type="email" autocomplete="username">
-<label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
-<button id="signIn">Sign in</button><div id="loginStatus" class="status" role="status">Admin connection needs setup before sign-in.</div>
+  <h2>Owner login</h2>
+  <p class="hint">Sign in with the owner email and password you created in Supabase.</p>
+  <label for="email">Email</label><input id="email" type="email" autocomplete="username">
+  <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+  <button id="signIn">Sign in</button>
+  <div id="loginStatus" class="status" role="status">Connecting to your secure admin account…</div>
 </section>
-<section id="editor" class="panel" hidden>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Website content</h2><button id="signOut" class="secondary">Sign out</button></div>
-<p class="hint">Edit the JSON below to update saved content. Keep valid JSON syntax. Your public homepage must also be connected to Supabase before changes appear there.</p>
-<textarea id="content" spellcheck="false" aria-label="Website content JSON"></textarea>
-<button id="save">Save changes</button><div id="saveStatus" class="status" role="status">Not saved yet.</div>
+
+<section id="editor" hidden>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2>Artist details</h2><button id="signOut" class="secondary">Sign out</button>
+    </div>
+    <label for="artist_name">Artist name</label><input id="artist_name" placeholder="GXROSE">
+    <label for="tagline">Tagline</label><input id="tagline" placeholder="Your artist tagline">
+    <label for="about">About GXROSE</label><textarea id="about" class="long" placeholder="Write your artist bio here…"></textarea>
+  </div>
+
+  <div class="panel">
+    <h2>Music</h2>
+    <p class="hint">Add one item per line. For now, enter song names or music links.</p>
+    <textarea id="music" placeholder="Song name or music link — one per line"></textarea>
+  </div>
+  <div class="panel">
+    <h2>Merch</h2>
+    <p class="hint">Add one item or product link per line.</p>
+    <textarea id="merch" placeholder="Merch item or product link — one per line"></textarea>
+  </div>
+  <div class="panel">
+    <h2>Photos</h2>
+    <p class="hint">Add one image URL per line. You can upload photos to an image host and paste their links here.</p>
+    <textarea id="photos" placeholder="Image URL — one per line"></textarea>
+  </div>
+  <div class="panel">
+    <h2>Tour dates</h2>
+    <p class="hint">Add one show per line, for example: 2027-05-20 | Tulsa, OK | Venue name</p>
+    <textarea id="tour_dates" placeholder="Date | City | Venue — one show per line"></textarea>
+  </div>
+  <div class="panel">
+    <button id="save">Save website changes</button>
+    <div id="saveStatus" class="status" role="status">Your saved content will appear here.</div>
+  </div>
 </section>
-<p class="hint">Security: use only your Supabase anon/public key here. Never put a service-role or secret key in this website.</p>
+
+<p class="hint">Only use your Supabase publishable key in the website. Never add a secret or service-role key.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
 <script>
 (function(){
- const $=id=>document.getElementById(id), loginStatus=$('loginStatus'),saveStatus=$('saveStatus');
- if(!window.GXROSE_SUPABASE||!GXROSE_SUPABASE.url||!GXROSE_SUPABASE.anonKey||GXROSE_SUPABASE.url.includes('YOUR_')||GXROSE_SUPABASE.anonKey.includes('YOUR_')){
-  loginStatus.textContent='Setup required: add your Supabase Project URL and anon/public key in admin/config.js.';
-  $('signIn').disabled=true;return;
+ const $=id=>document.getElementById(id);
+ const fields=['artist_name','tagline','about','music','merch','photos','tour_dates'];
+ const arrayFields=['music','merch','photos','tour_dates'];
+ let original={};
+ let loadedContent={};
+ const cfg=window.GXROSE_SUPABASE;
+ if(!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cfg.anonKey.includes('YOUR_')){
+   $('loginStatus').textContent='Setup needed: check admin/config.js for your Supabase Project URL and publishable key.';
+   $('signIn').disabled=true;return;
  }
- const client=window.supabase.createClient(GXROSE_SUPABASE.url,GXROSE_SUPABASE.anonKey);
- async function showSession(){const {data:{session}}=await client.auth.getSession();$('login').hidden=!!session;$('editor').hidden=!session;if(session)await loadContent()}
- async function loadContent(){saveStatus.textContent='Loading saved content…';const {data,error}=await client.from('site_content').select('content').eq('id',true).single();if(error){saveStatus.textContent='Could not load content: '+error.message;return}$('content').value=JSON.stringify(data.content,null,2);saveStatus.textContent='Content loaded.'}
- $('signIn').onclick=async()=>{loginStatus.textContent='Signing in…';const {error}=await client.auth.signInWithPassword({email:$('email').value,password:$('password').value});loginStatus.textContent=error?error.message:'Signed in.';if(!error)await showSession()};
- $('signOut').onclick=async()=>{await client.auth.signOut();await showSession()};
- $('save').onclick=async()=>{let parsed;try{parsed=JSON.parse($('content').value)}catch(e){saveStatus.textContent='Invalid JSON: '+e.message;return}saveStatus.textContent='Saving…';const {error}=await client.from('site_content').update({content:parsed,updated_at:new Date().toISOString()}).eq('id',true);saveStatus.textContent=error?'Save failed: '+error.message:'Saved successfully.'};
+ const client=window.supabase.createClient(cfg.url,cfg.anonKey);
+ function showStatus(id,msg){$(id).textContent=msg}
+ function toEditorValue(key,value){
+   if(value===undefined||value===null)return '';
+   if(Array.isArray(value))return value.map(item=>typeof item==='string'?item:JSON.stringify(item)).join('\n');
+   if(typeof value==='object')return JSON.stringify(value,null,2);
+   return String(value);
+ }
+ async function loadContent(){
+   showStatus('saveStatus','Loading your saved website content…');
+   const {data,error}=await client.from('site_content').select('content').eq('id',true).single();
+   if(error){showStatus('saveStatus','Could not load content: '+error.message);return;}
+   loadedContent=data.content||{};
+   original=JSON.parse(JSON.stringify(loadedContent));
+   fields.forEach(key=>{$(key).value=toEditorValue(key,loadedContent[key]);});
+   showStatus('saveStatus','Your content is loaded. Edit any section, then tap Save website changes.');
+ }
+ async function showSession(){
+   const {data:{session}}=await client.auth.getSession();
+   $('login').hidden=!!session;
+   $('editor').hidden=!session;
+   if(session)await loadContent();
+ }
+ $('signIn').onclick=async()=>{
+   showStatus('loginStatus','Signing in…');
+   const {error}=await client.auth.signInWithPassword({email:$('email').value,password:$('password').value});
+   if(error){showStatus('loginStatus',error.message);return;}
+   showStatus('loginStatus','Signed in.');
+   await showSession();
+ };
+ $('signOut').onclick=async()=>{await client.auth.signOut();await showSession();};
+ function valueForSave(key){
+   const raw=$(key).value.trim();
+   const prior=original[key];
+   if(arrayFields.includes(key)){
+     if(Array.isArray(prior)&&prior.some(item=>item&&typeof item==='object')){
+       return raw?raw.split('\n').map(line=>line.trim()).filter(Boolean).map(line=>JSON.parse(line)):[];
+     }
+     return raw?raw.split('\n').map(line=>line.trim()).filter(Boolean):[];
+   }
+   if(prior&&typeof prior==='object'&&!Array.isArray(prior))return raw?JSON.parse(raw):{};
+   return raw;
+ }
+ $('save').onclick=async()=>{
+   let next={...loadedContent};
+   try{fields.forEach(key=>{next[key]=valueForSave(key);});}
+   catch(e){showStatus('saveStatus','Please check the '+e.message+' section. One line may need valid JSON.');return;}
+   showStatus('saveStatus','Saving your changes…');
+   const {error}=await client.from('site_content').update({content:next,updated_at:new Date().toISOString()}).eq('id',true);
+   if(error){showStatus('saveStatus','Save failed: '+error.message+' — your Supabase table permissions may need an owner-only update policy.');return;}
+   loadedContent=next;original=JSON.parse(JSON.stringify(next));
+   showStatus('saveStatus','Saved successfully! The content is stored in Supabase. The public homepage still needs to be connected to display these updates.');
+ };
  showSession();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
