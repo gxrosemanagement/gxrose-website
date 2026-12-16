@@ -205,7 +205,9 @@
       } catch (error) {
         message.textContent = error.name === 'AbortError'
           ? 'The signup service took too long to respond. Please try again.'
-          : 'Sorry, your signup could not be sent. Please try again in a moment.';
+          : (error.message && error.message !== 'Failed to fetch'
+              ? 'Signup service: ' + error.message
+              : 'Could not reach the signup service. Check your connection and try again.');
         console.error('GXROSE signup failed:', error);
       } finally {
         clearTimeout(timeoutId);
