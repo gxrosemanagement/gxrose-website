@@ -179,7 +179,7 @@
  const c=q.data&&q.data.content&&q.data.content.homepage;if(!c)return;
  const put=(sel,key)=>{const e=document.querySelector(sel);if(e&&c[key]!==undefined)e.textContent=c[key];};
  const href=(sel,key)=>{const e=document.querySelector(sel);if(e&&c[key])e.href=c[key];};
- put('.logo span','artist_name');put('.eyebrow','hero_eyebrow');put('.hero-sub','hero_sub');
+ put('.logo span','artist_name');put('.eyebrow','hero_eyebrow');put('.hero-sub','hero_sub');put('#music .cover','music_cover');
  put('#music .section-head h2','music_heading');put('#music .section-head p','music_intro');
  put('#music .tag','music_label');put('#music h3','music_title');put('#music .release p','music_artist_line');put('#music .note','music_note');
  put('#merch .section-head h2','merch_heading');put('#merch .section-head p','merch_intro');
@@ -192,7 +192,7 @@
  const nav=document.querySelectorAll('nav a');['nav_home','nav_music','nav_merch','nav_tour','nav_about','nav_contact'].forEach((k,i)=>{if(nav[i]&&c[k]!==undefined)nav[i].textContent=c[k];});
  const socials=document.querySelectorAll('.social a');['instagram_url','youtube_url','tiktok_url'].forEach((k,i)=>{if(socials[i]&&c[k])socials[i].href=c[k];});
  const buttons=document.querySelectorAll('.hero-actions a');['hero_button1','hero_button2'].forEach((k,i)=>{if(buttons[i]&&c[k]!==undefined)buttons[i].textContent=c[k];});['hero_button1_url','hero_button2_url'].forEach((k,i)=>{if(buttons[i]&&c[k])buttons[i].href=c[k];});
- if(c.hero_title!==undefined)document.querySelector('.hero h1').innerHTML=String(c.hero_title).replace(/\\n/g,'<br>');
+ if(c.hero_title!==undefined)document.querySelector('.hero h1').innerHTML=String(c.hero_title).split(String.fromCharCode(10)).join('<br>');
  if(c.hero_mark!==undefined)document.querySelector('.rose-mark').textContent=c.hero_mark;
  if(c.hero_image)document.querySelector('.hero').style.backgroundImage='linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35)),url('+JSON.stringify(c.hero_image)+')';
  const ml=document.querySelector('#music .play');if(ml&&c.music_link)ml.href=c.music_link;
