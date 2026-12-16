@@ -2,6 +2,6 @@
 // Replace placeholders with Supabase Dashboard → Project Settings → API →
 // Project URL and anon/public key. NEVER use the service_role key.
 window.GXROSE_SUPABASE = {
-  url: "YOUR_SUPABASE_PROJECT_URL",
-  anonKey: "YOUR_SUPABASE_ANON_PUBLIC_KEY"
+  url: "https://bbpwnsmrusqtympmirlh.supabase.co/rest/v1/",
+  anonKey: "sb_publishable_06J2O6CDsOOCcJVy_Y8Dxg_4j3N3SNx"
 };
