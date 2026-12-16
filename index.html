@@ -246,7 +246,7 @@
  const ab=document.querySelector('#about .quote');if(ab&&c.about_quote_by){const sp=document.createElement('span');sp.className='tag';sp.textContent=c.about_quote_by;ab.appendChild(sp);}
  const h3=document.querySelector('#contact .contact h3');if(h3&&c.signup_title!==undefined)h3.textContent=c.signup_title;
  const form=document.querySelector('#signup');if(form){const inp=form.querySelector('input');const btn=form.querySelector('button');if(inp&&c.signup_placeholder)inp.placeholder=c.signup_placeholder;if(btn&&c.signup_button!==undefined)btn.textContent=c.signup_button;}
- const msg=document.getElementById('formMsg');if(msg&&c.signup_message!==undefined)msg.textContent=c.signup_message;
+ const msg=document.getElementById('formMsg');if(msg&&c.signup_message!==undefined){const savedMessage=String(c.signup_message);msg.textContent=/demo form only|not connected to a mailing list/i.test(savedMessage)?'Sign up for GXROSE news, music, and merch updates.':savedMessage;}
  const business=document.querySelectorAll('#contact .contact h3');if(business[1]&&c.business_title!==undefined)business[1].textContent=c.business_title;
  const note=document.querySelector('#contact .contact .note');if(note&&c.business_note!==undefined)note.textContent=c.business_note;
  const email=document.querySelector('a[href^="mailto:"]');if(email&&c.contact_email)email.href='mailto:'+c.contact_email;if(email&&c.contact_button!==undefined)email.textContent=c.contact_button;
