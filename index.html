@@ -81,7 +81,7 @@
       .about-grid,.contact { grid-template-columns:1fr; }
       .section-head { align-items:start; flex-direction:column; }
     }
-  </style>
+  .hero-title-image{display:block;width:min(100%,720px);max-height:360px;object-fit:contain;object-position:left center}\n</style>
 </head>
 <body>
   <div class="topline"></div>
@@ -192,7 +192,7 @@
  const nav=document.querySelectorAll('nav a');['nav_home','nav_music','nav_merch','nav_tour','nav_about','nav_contact'].forEach((k,i)=>{if(nav[i]&&c[k]!==undefined)nav[i].textContent=c[k];});
  const socials=document.querySelectorAll('.social a');['instagram_url','youtube_url','tiktok_url'].forEach((k,i)=>{if(socials[i]&&c[k])socials[i].href=c[k];});
  const buttons=document.querySelectorAll('.hero-actions a');['hero_button1','hero_button2'].forEach((k,i)=>{if(buttons[i]&&c[k]!==undefined)buttons[i].textContent=c[k];});['hero_button1_url','hero_button2_url'].forEach((k,i)=>{if(buttons[i]&&c[k])buttons[i].href=c[k];});
- if(c.hero_title!==undefined)document.querySelector('.hero h1').innerHTML=String(c.hero_title).split(String.fromCharCode(10)).join('<br>');
+ const titleEl=document.querySelector('.hero h1');if(titleEl){if(c.hero_title_image){titleEl.innerHTML='';const img=document.createElement('img');img.src=c.hero_title_image;img.alt=c.hero_title_image_alt||'GXROSE';img.className='hero-title-image';titleEl.appendChild(img);}else if(c.hero_title!==undefined){titleEl.innerHTML=String(c.hero_title).split(String.fromCharCode(10)).join('<br>');}}
  if(c.hero_mark!==undefined)document.querySelector('.rose-mark').textContent=c.hero_mark;
  if(c.hero_image)document.querySelector('.hero').style.backgroundImage='linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35)),url('+JSON.stringify(c.hero_image)+')';
  const ml=document.querySelector('#music .play');if(ml&&c.music_link)ml.href=c.music_link;
