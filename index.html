@@ -81,10 +81,13 @@
       .about-grid,.contact { grid-template-columns:1fr; }
       .section-head { align-items:start; flex-direction:column; }
     }
-  .hero-title-image{display:block;width:min(100%,720px);max-height:360px;object-fit:contain;object-position:left center}\n</style>
+  .hero-title-image{display:block;width:min(100%,720px);max-height:360px;object-fit:contain;object-position:left center}
+  .content-load-status{position:fixed;z-index:99;left:12px;right:12px;bottom:12px;max-width:760px;margin:auto;padding:12px 14px;background:#260d0d;border:1px solid #a44;color:#fff;font-size:13px;line-height:1.5}
+</style>
 </head>
 <body>
   <div class="topline"></div>
+  <div id="gxrose-load-status" class="content-load-status" role="status" hidden></div>
   <header>
     <div class="nav">
       <a class="logo" href="#home"><span>GXROSE</span></a>
@@ -172,11 +175,18 @@
   </script>
   <script>
 (async function(){
- const cfg=window.GXROSE_SUPABASE;if(!cfg||!window.supabase)return;
+ const cfg=window.GXROSE_SUPABASE;
+ const status=document.getElementById('gxrose-load-status');
+ const showError=(message)=>{if(status){status.textContent='GXROSE content could not load: '+message;status.hidden=false;}console.error('GXROSE content load failed:',message);};
+ if(!cfg||!window.supabase){showError('Supabase configuration or library is missing.');return;}
  try{
- const db=window.supabase.createClient(cfg.url,cfg.anonKey);
+ // The public homepage does not need an authenticated session. Disabling
+ // session persistence avoids browser tracking-prevention storage warnings.
+ const db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
  const q=await db.from('site_content').select('content').eq('id',true).single();
- const c=q.data&&q.data.content&&q.data.content.homepage;if(!c)return;
+ if(q.error){showError(q.error.message);return;}
+ const c=q.data&&q.data.content&&q.data.content.homepage;
+ if(!c){showError('No homepage settings were found in the site_content row.');return;}
  const put=(sel,key)=>{const e=document.querySelector(sel);if(e&&c[key]!==undefined)e.textContent=c[key];};
  const href=(sel,key)=>{const e=document.querySelector(sel);if(e&&c[key])e.href=c[key];};
  put('.logo span','artist_name');put('.eyebrow','hero_eyebrow');put('.hero-sub','hero_sub');put('#music .cover','music_cover');
@@ -205,7 +215,8 @@
  const note=document.querySelector('#contact .contact .note');if(note&&c.business_note!==undefined)note.textContent=c.business_note;
  const email=document.querySelector('a[href^="mailto:"]');if(email&&c.contact_email)email.href='mailto:'+c.contact_email;if(email&&c.contact_button!==undefined)email.textContent=c.contact_button;
  const foot=document.querySelectorAll('footer .footer-inner span');if(foot[0]&&c.footer_left!==undefined)foot[0].textContent=String(c.footer_left).replace('{year}',new Date().getFullYear());if(foot[1]&&c.footer_right!==undefined)foot[1].textContent=c.footer_right;
- }catch(e){console.warn('GXROSE content load failed',e);}
+ if(status)status.hidden=true;
+ }catch(e){showError(e&&e.message?e.message:String(e));}
 })();
   </script>
 </body>
