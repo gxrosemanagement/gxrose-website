@@ -99,7 +99,7 @@
         <a href="#home">Home</a><a href="#music">Music</a><a href="#merch">Merch</a>
         <a href="#tour">Tour</a><a href="#about">About</a><a href="#contact">Contact</a>
       </nav>
-      <div class="social"><a href="#contact" aria-label="Instagram">IG</a><a href="#contact" aria-label="YouTube">YT</a><a href="#contact" aria-label="TikTok">TT</a></div>
+      <div class="social"><a href="#contact" aria-label="Spotify">SPOTIFY</a><a href="#contact" aria-label="YouTube">YT</a><a href="#contact" aria-label="TikTok">TT</a></div>
     </div>
   </header>
 
@@ -205,7 +205,7 @@
  const cards=document.querySelectorAll('#merch .card');
  [1,2,3].forEach(i=>{const card=cards[i-1];if(!card)return;['art','title','desc','button'].forEach((part)=>{const k='merch'+i+'_'+part;const e=part==='art'?card.querySelector('.product-art'):part==='title'?card.querySelector('h3'):part==='desc'?card.querySelector('p'):card.querySelector('a');if(e&&c[k]!==undefined)e.textContent=c[k];});const im=c['merch'+i+'_image'];if(im)card.querySelector('.product-art').style.backgroundImage='url('+JSON.stringify(im)+')';const u=c['merch'+i+'_url'];if(u)card.querySelector('a').href=u;});
  const nav=document.querySelectorAll('nav a');['nav_home','nav_music','nav_merch','nav_tour','nav_about','nav_contact'].forEach((k,i)=>{if(nav[i]&&c[k]!==undefined)nav[i].textContent=c[k];});
- const socials=document.querySelectorAll('.social a');['instagram_url','youtube_url','tiktok_url'].forEach((k,i)=>{if(socials[i]&&c[k])socials[i].href=c[k];});
+ const socials=document.querySelectorAll('.social a');['spotify_url','youtube_url','tiktok_url'].forEach((k,i)=>{if(socials[i]&&c[k])socials[i].href=c[k];});
  const buttons=document.querySelectorAll('.hero-actions a');['hero_button1','hero_button2'].forEach((k,i)=>{if(buttons[i]&&c[k]!==undefined)buttons[i].textContent=c[k];});['hero_button1_url','hero_button2_url'].forEach((k,i)=>{if(buttons[i]&&c[k])buttons[i].href=c[k];});
  const titleEl=document.querySelector('.hero h1');if(titleEl){if(c.hero_title_image){titleEl.innerHTML='';const img=document.createElement('img');img.src=c.hero_title_image;img.alt=c.hero_title_image_alt||'GXROSE';img.className='hero-title-image';titleEl.appendChild(img);}else if(c.hero_title!==undefined){titleEl.innerHTML=String(c.hero_title).split(String.fromCharCode(10)).join('<br>');}}
  if(c.hero_mark!==undefined)document.querySelector('.rose-mark').textContent=c.hero_mark;
