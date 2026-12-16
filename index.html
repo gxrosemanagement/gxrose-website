@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080808" />
-  <link id="gxrose-favicon" rel="icon" />
+  <link id="gxrose-favicon" rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAVoUlEQVR42uVbd1xT5/p/3nNOEjYyAwKCgIK0DEVRbDXgRNS6Guh114FSSxVwdGkSRcDRqrQualE6RJN767aiIOJmiyhbFJA9wggJGee8vz9uci/Xett6W7G/9vmHD5z1Puv7TABeMb333ntGq1evfh0AAGOM+vv7xCvkHQEAyGQyrlKpnAwAEBISQvxlBCAQCBAAAE3TDmwWezwAgIeHB/4rWQABAMhQz3AY18aWx+PxKJFIxOgs408vgOLiYgwAWEWrpzs5OpuFzg0dCQBILBb365nIV8E8n88nJRIJ/cUXX4woKy3d3tbWSgIC8+s3Mk+amZlReXl5zIu+UwugREBAAMrMzIQ/LAkEAgJjTGRkZFDh4eF3Hezt8UjfkcqRvr44OTl5LgBAWFgY69eAqFgsJjMyMqj/9p1fjcQvQ8MeHh5Y69M/0TwAgEgUcwwwXtLRIVU7OjoRZWVlMMDMTMZmk1NEIlF2WFgYKzExUQMA+DmMEyEhIXTfP8bGxloQBGHt6+tLT5o06RFCiNby13/Aqovja9ducgoLi7LsK2SxWExq7+FsXL/pu9qapxhjrFIqVXR2di6NMVYrlSr82e497eHh4ZN07+ujSaR7h/Ya68yZ87Nu3LjzXULCoceLFy4" />
   <meta name="description" content="GXROSE — independent artist. Music, merch, and more." />
   <title>GXROSE — Official Site</title>
   <style>
@@ -190,7 +190,6 @@
  if(q.error){showError(q.error.message);return;}
  const c=q.data&&q.data.content&&q.data.content.homepage;
  if(!c){showError('No homepage settings were found in the site_content row.');return;}
- if(c.artist_name_image){let favicon=document.getElementById('gxrose-favicon');if(!favicon){favicon=document.createElement('link');favicon.id='gxrose-favicon';favicon.rel='icon';document.head.appendChild(favicon);}favicon.href=c.artist_name_image;}
  const put=(sel,key)=>{const e=document.querySelector(sel);if(e&&c[key]!==undefined)e.textContent=c[key];};
  const href=(sel,key)=>{const e=document.querySelector(sel);if(e&&c[key])e.href=c[key];};
  if(c.artist_name_image){const logo=document.querySelector('.logo');if(logo){logo.innerHTML='';const img=document.createElement('img');img.src=c.artist_name_image;img.alt=c.artist_name||'GXROSE';img.className='logo-image';logo.appendChild(img);}}else{put('.logo span','artist_name');}put('.eyebrow','hero_eyebrow');put('.hero-sub','hero_sub');put('#music .cover','music_cover');
