@@ -24,7 +24,9 @@
     nav { display:flex; gap:25px; align-items:center; flex-wrap:wrap; justify-content:center; }
     nav a,.social a { font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#ddd; }
     nav a:hover,.social a:hover { color:#fff; text-decoration:underline; text-underline-offset:6px; }
-    .social { display:flex; gap:13px; align-items:center; }\n    .social-image { display:block; width:auto; height:auto; max-width:44px; max-height:32px; object-fit:contain; }\n    .social a:has(.social-image) { display:inline-flex; align-items:center; justify-content:center; min-width:28px; min-height:28px; }
+    .social { display:flex; gap:13px; align-items:center; }
+    .social-image { display:block; width:32px; height:32px; max-width:32px; max-height:32px; object-fit:contain; }
+    .social a:has(.social-image) { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; overflow:hidden; flex:0 0 32px; }
     .outline { display:inline-flex; align-items:center; justify-content:center; border:1px solid #eee; padding:13px 20px; font-size:12px; font-weight:900; letter-spacing:1.4px; text-transform:uppercase; transition:.2s; }
     .outline:hover { background:#fff; color:#000; }
     .hero { min-height:620px; position:relative; overflow:hidden; display:grid; align-items:center; border-bottom:1px solid var(--line); background:
