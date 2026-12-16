@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080808" />
+  <link id="gxrose-favicon" rel="icon" />
   <meta name="description" content="GXROSE — independent artist. Music, merch, and more." />
   <title>GXROSE — Official Site</title>
   <style>
@@ -189,6 +190,7 @@
  if(q.error){showError(q.error.message);return;}
  const c=q.data&&q.data.content&&q.data.content.homepage;
  if(!c){showError('No homepage settings were found in the site_content row.');return;}
+ if(c.artist_name_image){let favicon=document.getElementById('gxrose-favicon');if(!favicon){favicon=document.createElement('link');favicon.id='gxrose-favicon';favicon.rel='icon';document.head.appendChild(favicon);}favicon.href=c.artist_name_image;}
  const put=(sel,key)=>{const e=document.querySelector(sel);if(e&&c[key]!==undefined)e.textContent=c[key];};
  const href=(sel,key)=>{const e=document.querySelector(sel);if(e&&c[key])e.href=c[key];};
  if(c.artist_name_image){const logo=document.querySelector('.logo');if(logo){logo.innerHTML='';const img=document.createElement('img');img.src=c.artist_name_image;img.alt=c.artist_name||'GXROSE';img.className='logo-image';logo.appendChild(img);}}else{put('.logo span','artist_name');}put('.eyebrow','hero_eyebrow');put('.hero-sub','hero_sub');put('#music .cover','music_cover');
