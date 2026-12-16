@@ -1,81 +1,172 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>GXROSE | Official Website</title>
-<meta name="description" content="Official website of GXROSE. Music, merch, photos and tour dates.">
-<style>
-:root{color-scheme:dark;--bg:#080808;--panel:#141414;--line:#292929;--muted:#aaa;--accent:#d6ff38}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font:16px Arial,sans-serif}
-a{color:inherit}.wrap{width:min(1080px,100%);margin:auto;padding:0 22px}
-nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.logo{font-weight:1000;letter-spacing:5px;font-size:22px}nav a{text-decoration:none;color:#ccc;margin-left:22px;font-size:13px;text-transform:uppercase;letter-spacing:1px}
-.hero{min-height:570px;display:flex;flex-direction:column;justify-content:center;padding:85px 0 100px}
-.eyebrow{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:4px;text-transform:uppercase}
-h1{font-size:clamp(64px,14vw,150px);line-height:.86;letter-spacing:-.09em;margin:22px 0;overflow-wrap:anywhere}
-.tagline{font-size:clamp(18px,3vw,26px);color:#c8c8c8;max-width:650px;line-height:1.5}
-.cta{display:inline-block;margin-top:28px;padding:14px 22px;background:var(--accent);color:#080808;text-decoration:none;font-weight:900;letter-spacing:1px;text-transform:uppercase;border-radius:3px}
-section{padding:58px 0;border-top:1px solid var(--line)}h2{font-size:30px;letter-spacing:-1px;margin:0 0 22px}.about{font-size:18px;line-height:1.8;color:#ccc;max-width:760px;white-space:pre-wrap}
-.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.item{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:8px;overflow-wrap:anywhere}.item a{color:var(--accent)}.photos img{width:100%;height:260px;object-fit:cover;border-radius:6px}.empty{color:#777;font-size:14px}.tourline{padding:16px 0;border-bottom:1px solid var(--line);color:#ddd}
-footer{padding:34px 0 50px;color:#777;font-size:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:600px){nav a{margin-left:10px;font-size:10px}.hero{min-height:480px;padding:65px 0}.wrap{padding:0 17px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="description" content="GXROSE — independent artist. Music, merch, and more." />
+  <title>GXROSE — Official Site</title>
+  <style>
+    :root { --bg:#080808; --panel:#111; --ink:#f5f5f5; --muted:#aaa; --line:#393939; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial, Helvetica, sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    button, input { font:inherit; }
+    .topline { height:4px; background:linear-gradient(90deg,#fff,#555,#fff); }
+    header { position:sticky; top:0; z-index:10; background:rgba(8,8,8,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+    .nav { max-width:1200px; margin:auto; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .logo { font-weight:1000; font-size:clamp(24px,4vw,38px); letter-spacing:-3px; transform:skew(-9deg); }
+    .logo span { display:inline-block; border-bottom:3px solid white; }
+    nav { display:flex; gap:25px; align-items:center; flex-wrap:wrap; justify-content:center; }
+    nav a,.social a { font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#ddd; }
+    nav a:hover,.social a:hover { color:#fff; text-decoration:underline; text-underline-offset:6px; }
+    .social { display:flex; gap:13px; }
+    .outline { display:inline-flex; align-items:center; justify-content:center; border:1px solid #eee; padding:13px 20px; font-size:12px; font-weight:900; letter-spacing:1.4px; text-transform:uppercase; transition:.2s; }
+    .outline:hover { background:#fff; color:#000; }
+    .hero { min-height:620px; position:relative; overflow:hidden; display:grid; align-items:center; border-bottom:1px solid var(--line); background:
+      linear-gradient(90deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.72) 48%,rgba(0,0,0,.25) 100%),
+      radial-gradient(ellipse at 72% 42%,#555 0%,#242424 27%,#090909 68%); }
+    .hero:before { content:""; position:absolute; inset:0; opacity:.25; background:
+      repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.08) 19px,transparent 20px 38px),
+      radial-gradient(ellipse at 75% 100%,#aaa 0,transparent 45%); mix-blend-mode:screen; }
+    .hero:after { content:""; position:absolute; right:8%; bottom:-90px; width:340px; height:520px; opacity:.4; background:
+      linear-gradient(90deg,transparent 0 12%,#aaa 13% 14%,transparent 15%),
+      linear-gradient(0deg,#111 0 25%,transparent 25%),
+      repeating-linear-gradient(90deg,#777 0 2px,transparent 2px 32px);
+      clip-path:polygon(35% 0,65% 0,100% 100%,0 100%); }
+    .hero-inner { position:relative; z-index:1; width:min(1200px,100%); margin:auto; padding:90px 24px 110px; }
+    .eyebrow { color:#bbb; text-transform:uppercase; letter-spacing:5px; font-size:11px; font-weight:800; }
+    h1 { font-size:clamp(64px,13vw,160px); line-height:.78; letter-spacing:-.095em; margin:28px 0 22px; font-weight:1000; text-transform:uppercase; text-shadow:4px 4px 0 #333; }
+    .hero-sub { max-width:440px; color:#d0d0d0; font-size:14px; letter-spacing:4px; text-transform:uppercase; margin-bottom:32px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .rose-mark { position:absolute; z-index:1; right:8%; top:18%; color:rgba(255,255,255,.68); font-size:100px; transform:rotate(-18deg); }
+    section { max-width:1200px; margin:auto; padding:78px 24px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:28px; }
+    h2 { margin:0; font-size:clamp(34px,6vw,64px); letter-spacing:-3px; text-transform:uppercase; }
+    .section-head p { color:var(--muted); max-width:360px; font-size:13px; line-height:1.6; margin:0; }
+    .release { display:grid; grid-template-columns:150px 1fr auto; gap:25px; align-items:center; padding:22px; background:linear-gradient(110deg,#1a1a1a,#0c0c0c); border:1px solid var(--line); }
+    .cover { aspect-ratio:1; display:grid; place-items:center; background:radial-gradient(circle,#777,#222 55%,#050505); border:1px solid #666; font-size:24px; font-weight:1000; letter-spacing:-2px; text-align:center; }
+    .tag { color:#aaa; font-size:10px; letter-spacing:3px; text-transform:uppercase; }
+    .release h3 { font-size:25px; margin:8px 0 5px; }
+    .release p { margin:0; color:#aaa; font-size:12px; letter-spacing:2px; }
+    .play { width:52px; height:52px; border-radius:50%; background:#fff; color:#000; border:0; font-size:20px; cursor:pointer; }
+    .note { color:#888; font-size:12px; line-height:1.6; margin-top:14px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { border:1px solid var(--line); background:#101010; }
+    .product-art { min-height:230px; display:grid; place-items:center; background:linear-gradient(145deg,#292929,#080808); font-size:44px; font-weight:1000; letter-spacing:-4px; text-align:center; padding:20px; }
+    .card-body { padding:20px; }
+    .card h3 { margin:0 0 8px; text-transform:uppercase; }
+    .card p { color:#aaa; font-size:13px; line-height:1.6; }
+    .card .outline { margin-top:8px; }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:30px; align-items:center; }
+    .about-copy { color:#ccc; font-size:16px; line-height:1.8; max-width:680px; }
+    .quote { border-left:3px solid #fff; padding:20px 24px; background:#111; font-size:22px; font-weight:800; text-transform:uppercase; line-height:1.35; }
+    .contact { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    form { display:flex; gap:8px; }
+    input { min-width:0; flex:1; background:#111; color:#fff; border:1px solid #555; padding:14px; }
+    .form-msg { color:#aaa; font-size:12px; min-height:18px; margin-top:10px; }
+    footer { border-top:1px solid var(--line); padding:28px 24px; color:#888; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
+    .footer-inner { max-width:1200px; margin:auto; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    @media(max-width:800px) {
+      .nav { flex-wrap:wrap; justify-content:center; }
+      nav { order:3; width:100%; gap:15px; }
+      .social { display:none; }
+      .hero { min-height:550px; }
+      .rose-mark { right:4%; top:10%; font-size:70px; }
+      .release { grid-template-columns:90px 1fr; gap:15px; }
+      .release .play { grid-column:2; }
+      .cards { grid-template-columns:1fr; }
+      .product-art { min-height:180px; }
+      .about-grid,.contact { grid-template-columns:1fr; }
+      .section-head { align-items:start; flex-direction:column; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<nav><div class="logo">GXROSE</div><div><a href="#music">Music</a><a href="#merch">Merch</a><a href="#photos">Photos</a></div></nav>
-<main>
-<div class="hero"><div class="eyebrow">Official artist website</div><h1 id="artist">GXROSE</h1><div class="tagline" id="tagline">Welcome to the official GXROSE website.</div><a class="cta" href="#music">Explore</a></div>
-<section id="about"><h2>ABOUT</h2><div class="about" id="aboutText">Welcome to GXROSE.</div></section>
-<section id="music"><h2>MUSIC</h2><div class="items" id="musicItems"><div class="empty">Music coming soon.</div></div></section>
-<section id="merch"><h2>MERCH</h2><div class="items" id="merchItems"><div class="empty">Merch coming soon.</div></div></section>
-<section id="photos"><h2>PHOTOS</h2><div class="items photos" id="photoItems"><div class="empty">Photos coming soon.</div></div></section>
-<section id="tour"><h2>TOUR DATES</h2><div id="tourItems"><div class="empty">No dates announced yet.</div></div></section>
-</main>
-<footer><span>© <span id="year"></span> GXROSE. All rights reserved.</span><a href="/admin/">Owner login</a></footer>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/admin/config.js"></script>
-<script>
-(function(){
- document.getElementById('year').textContent=new Date().getFullYear();
- const cfg=window.GXROSE_SUPABASE;
- if(!cfg||!cfg.url||!cfg.anonKey){return}
- const client=window.supabase.createClient(cfg.url,cfg.anonKey);
- const el=id=>document.getElementById(id);
- const list=v=>Array.isArray(v)?v:(typeof v==='string'&&v.trim()?v.split(/\n/).map(x=>x.trim()).filter(Boolean):[]);
- function addTextItems(target,values){
-   const node=el(target);node.replaceChildren();
-   const items=list(values);
-   if(!items.length){node.innerHTML='<div class="empty">Coming soon.</div>';return}
-   items.forEach(value=>{
-     const card=document.createElement('div');card.className='item';
-     if(typeof value==='string'&&/^https?:\/\//i.test(value)){
-       const a=document.createElement('a');a.href=value;a.textContent=value;a.target='_blank';a.rel='noopener noreferrer';card.append(a);
-     }else{card.textContent=typeof value==='string'?value:JSON.stringify(value)}
-     node.append(card);
-   });
- }
- async function load(){
-   const {data,error}=await client.from('site_content').select('content').eq('id',true).single();
-   if(error){console.warn('GXROSE content could not be loaded:',error.message);return}
-   const c=data.content||{};
-   el('artist').textContent=c.artist_name||'GXROSE';
-   document.title=(c.artist_name||'GXROSE')+' | Official Website';
-   el('tagline').textContent=c.tagline||'Welcome to the official GXROSE website.';
-   el('aboutText').textContent=c.about||'Welcome to GXROSE.';
-   addTextItems('musicItems',c.music);addTextItems('merchItems',c.merch);
-   const photos=el('photoItems');photos.replaceChildren();
-   const pics=list(c.photos);
-   if(!pics.length){photos.innerHTML='<div class="empty">Photos coming soon.</div>'}
-   pics.forEach(value=>{const url=typeof value==='string'?value:(value&&value.url)||'';if(!/^https?:\/\//i.test(url))return;const img=document.createElement('img');img.src=url;img.alt='GXROSE photo';img.loading='lazy';const card=document.createElement('div');card.className='item';card.append(img);photos.append(card)});
-   const tours=el('tourItems');tours.replaceChildren();const dates=list(c.tour_dates);
-   if(!dates.length){tours.innerHTML='<div class="empty">No dates announced yet.</div>'}
-   dates.forEach(value=>{const line=document.createElement('div');line.className='tourline';line.textContent=typeof value==='string'?value:JSON.stringify(value);tours.append(line)});
- }
- load();
-})();
-</script>
-</body></html>
+  <div class="topline"></div>
+  <header>
+    <div class="nav">
+      <a class="logo" href="#home"><span>GXROSE</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#music">Music</a><a href="#merch">Merch</a>
+        <a href="#tour">Tour</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="social"><a href="#contact" aria-label="Instagram">IG</a><a href="#contact" aria-label="YouTube">YT</a><a href="#contact" aria-label="TikTok">TT</a></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="rose-mark">✳</div>
+      <div class="hero-inner">
+        <div class="eyebrow">Independent artist · Vice City energy</div>
+        <h1>GX<br>ROSE</h1>
+        <div class="hero-sub">Music · Merch · Forever</div>
+        <div class="hero-actions">
+          <a class="outline" href="#music">Listen now →</a>
+          <a class="outline" href="#merch">Shop merch</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="music">
+      <div class="section-head">
+        <h2>Latest music</h2>
+        <p>New sounds from GXROSE. Add your streaming links below when you're ready.</p>
+      </div>
+      <div class="release">
+        <div class="cover">GX<br>ROSE</div>
+        <div><div class="tag">Featured release</div><h3>Your latest single</h3><p>GXROSE · OUT NOW</p></div>
+        <a class="play" href="#contact" aria-label="Add music link">▶</a>
+      </div>
+      <p class="note">Music player placeholder — replace this with your Spotify, Apple Music, SoundCloud, or YouTube link.</p>
+    </section>
+
+    <section id="merch">
+      <div class="section-head">
+        <h2>Official merch</h2>
+        <p>Rep the GXROSE name. Black-on-black essentials with a clean monochrome look.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="product-art">GXROSE<br>HOODIE</div><div class="card-body"><h3>Signature hoodie</h3><p>Black heavyweight hoodie concept with GXROSE branding.</p><a class="outline" href="#contact">Coming soon</a></div></article>
+        <article class="card"><div class="product-art">GXROSE<br>TEE</div><div class="card-body"><h3>Logo tee</h3><p>Everyday tee featuring the GXROSE wordmark.</p><a class="outline" href="#contact">Coming soon</a></div></article>
+        <article class="card"><div class="product-art">✳<br>GXROSE</div><div class="card-body"><h3>Rose cap</h3><p>A minimal cap with the rose mark and artist logo.</p><a class="outline" href="#contact">Coming soon</a></div></article>
+      </div>
+    </section>
+
+    <section id="tour">
+      <div class="section-head"><h2>Tour dates</h2><p>Live shows and appearances will be posted here.</p></div>
+      <div class="release"><div class="cover">LIVE</div><div><div class="tag">On the road</div><h3>Dates coming soon</h3><p>CHECK BACK FOR UPDATES</p></div><a class="outline" href="#contact">Booking</a></div>
+    </section>
+
+    <section id="about">
+      <div class="section-head"><h2>About GXROSE</h2><p>The artist. The sound. The movement.</p></div>
+      <div class="about-grid">
+        <p class="about-copy">GXROSE is an independent artist building a sound and visual identity of his own. This is the official home for music, releases, merch, and updates. Replace this paragraph with your artist bio whenever you're ready.</p>
+        <div class="quote">“Music. Vision. No limits.”<br><span class="tag">— GXROSE</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head"><h2>Join the movement</h2><p>Stay connected for new music, merch drops, and show announcements.</p></div>
+      <div class="contact">
+        <div><div class="tag">Stay in the loop</div><h3>Get GXROSE updates</h3>
+          <form id="signup"><input type="email" id="email" placeholder="Your email address" required><button class="outline" type="submit">Sign up →</button></form>
+          <div class="form-msg" id="formMsg">Demo form only — connect an email service before collecting subscribers.</div>
+        </div>
+        <div><div class="tag">Business inquiries</div><h3>Bookings & collaborations</h3><p class="note">Add your booking email and social links here.</p><a class="outline" href="mailto:YOUR-EMAIL@example.com">Email GXROSE</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><span>© <span id="year"></span> GXROSE. All rights reserved.</span><span>Music · Merch · Forever</span></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('signup').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formMsg').textContent = 'Thanks! This demo is not connected to a mailing list yet.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
