@@ -160,6 +160,8 @@
     </section>
   </main>
   <footer><div class="footer-inner"><span>© <span id="year"></span> GXROSE. All rights reserved.</span><span>Music · Merch · Forever</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/admin/config.js"></script>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     document.getElementById('signup').addEventListener('submit', function(e) {
@@ -167,6 +169,44 @@
       document.getElementById('formMsg').textContent = 'Thanks! This demo is not connected to a mailing list yet.';
       this.reset();
     });
+  </script>
+  <script>
+(async function(){
+ const cfg=window.GXROSE_SUPABASE;if(!cfg||!window.supabase)return;
+ try{
+ const db=window.supabase.createClient(cfg.url,cfg.anonKey);
+ const q=await db.from('site_content').select('content').eq('id',true).single();
+ const c=q.data&&q.data.content&&q.data.content.homepage;if(!c)return;
+ const put=(sel,key)=>{const e=document.querySelector(sel);if(e&&c[key]!==undefined)e.textContent=c[key];};
+ const href=(sel,key)=>{const e=document.querySelector(sel);if(e&&c[key])e.href=c[key];};
+ put('.logo span','artist_name');put('.eyebrow','hero_eyebrow');put('.hero-sub','hero_sub');
+ put('#music .section-head h2','music_heading');put('#music .section-head p','music_intro');
+ put('#music .tag','music_label');put('#music h3','music_title');put('#music .release p','music_artist_line');put('#music .note','music_note');
+ put('#merch .section-head h2','merch_heading');put('#merch .section-head p','merch_intro');
+ put('#tour .section-head h2','tour_heading');put('#tour .section-head p','tour_intro');
+ put('#tour .tag','tour_label');put('#tour h3','tour_title');put('#tour .release p','tour_details');
+ put('#about .section-head h2','about_heading');put('#about .section-head p','about_intro');put('#about .about-copy','about');
+ put('#about .quote','about_quote');put('#contact .section-head h2','contact_heading');put('#contact .section-head p','contact_intro');
+ const cards=document.querySelectorAll('#merch .card');
+ [1,2,3].forEach(i=>{const card=cards[i-1];if(!card)return;['art','title','desc','button'].forEach((part)=>{const k='merch'+i+'_'+part;const e=part==='art'?card.querySelector('.product-art'):part==='title'?card.querySelector('h3'):part==='desc'?card.querySelector('p'):card.querySelector('a');if(e&&c[k]!==undefined)e.textContent=c[k];});const im=c['merch'+i+'_image'];if(im)card.querySelector('.product-art').style.backgroundImage='url('+JSON.stringify(im)+')';const u=c['merch'+i+'_url'];if(u)card.querySelector('a').href=u;});
+ const nav=document.querySelectorAll('nav a');['nav_home','nav_music','nav_merch','nav_tour','nav_about','nav_contact'].forEach((k,i)=>{if(nav[i]&&c[k]!==undefined)nav[i].textContent=c[k];});
+ const socials=document.querySelectorAll('.social a');['instagram_url','youtube_url','tiktok_url'].forEach((k,i)=>{if(socials[i]&&c[k])socials[i].href=c[k];});
+ const buttons=document.querySelectorAll('.hero-actions a');['hero_button1','hero_button2'].forEach((k,i)=>{if(buttons[i]&&c[k]!==undefined)buttons[i].textContent=c[k];});['hero_button1_url','hero_button2_url'].forEach((k,i)=>{if(buttons[i]&&c[k])buttons[i].href=c[k];});
+ if(c.hero_title!==undefined)document.querySelector('.hero h1').innerHTML=String(c.hero_title).replace(/\\n/g,'<br>');
+ if(c.hero_mark!==undefined)document.querySelector('.rose-mark').textContent=c.hero_mark;
+ if(c.hero_image)document.querySelector('.hero').style.backgroundImage='linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35)),url('+JSON.stringify(c.hero_image)+')';
+ const ml=document.querySelector('#music .play');if(ml&&c.music_link)ml.href=c.music_link;
+ const tourBtn=document.querySelector('#tour .release a');if(tourBtn){if(c.tour_button!==undefined)tourBtn.textContent=c.tour_button;if(c.tour_url)tourBtn.href=c.tour_url;}
+ const ab=document.querySelector('#about .quote');if(ab&&c.about_quote_by){const sp=document.createElement('span');sp.className='tag';sp.textContent=c.about_quote_by;ab.appendChild(sp);}
+ const h3=document.querySelector('#contact .contact h3');if(h3&&c.signup_title!==undefined)h3.textContent=c.signup_title;
+ const form=document.querySelector('#signup');if(form){const inp=form.querySelector('input');const btn=form.querySelector('button');if(inp&&c.signup_placeholder)inp.placeholder=c.signup_placeholder;if(btn&&c.signup_button!==undefined)btn.textContent=c.signup_button;}
+ const msg=document.getElementById('formMsg');if(msg&&c.signup_message!==undefined)msg.textContent=c.signup_message;
+ const business=document.querySelectorAll('#contact .contact h3');if(business[1]&&c.business_title!==undefined)business[1].textContent=c.business_title;
+ const note=document.querySelector('#contact .contact .note');if(note&&c.business_note!==undefined)note.textContent=c.business_note;
+ const email=document.querySelector('a[href^="mailto:"]');if(email&&c.contact_email)email.href='mailto:'+c.contact_email;if(email&&c.contact_button!==undefined)email.textContent=c.contact_button;
+ const foot=document.querySelectorAll('footer .footer-inner span');if(foot[0]&&c.footer_left!==undefined)foot[0].textContent=String(c.footer_left).replace('{year}',new Date().getFullYear());if(foot[1]&&c.footer_right!==undefined)foot[1].textContent=c.footer_right;
+ }catch(e){console.warn('GXROSE content load failed',e);}
+})();
   </script>
 </body>
 </html>
