@@ -182,10 +182,13 @@
       button.disabled = true;
       button.textContent = 'Sending...';
       message.textContent = 'Submitting your signup...';
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
       try {
         const response = await fetch('https://formsubmit.co/ajax/gxrose.management@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: controller.signal,
           body: JSON.stringify({
             email: email,
             _subject: 'New GXROSE mailing list signup',
@@ -194,15 +197,18 @@
           })
         });
         const result = await response.json();
-        if (!response.ok || result.success !== 'true') {
+        if (!response.ok || result.success === false || result.success === 'false') {
           throw new Error(result.message || 'Signup could not be submitted.');
         }
         message.textContent = 'You’re signed up! Thanks for joining the GXROSE movement.';
         form.reset();
       } catch (error) {
-        message.textContent = 'Sorry, your signup could not be sent. Please try again in a moment.';
+        message.textContent = error.name === 'AbortError'
+          ? 'The signup service took too long to respond. Please try again.'
+          : 'Sorry, your signup could not be sent. Please try again in a moment.';
         console.error('GXROSE signup failed:', error);
       } finally {
+        clearTimeout(timeoutId);
         button.disabled = false;
         button.textContent = 'Sign up →';
       }
